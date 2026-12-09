@@ -359,11 +359,11 @@
 
   <div class="stats-grid">
     <div class="stat-box green">
-      <div class="stat-value" id="stat-approved">0 / 29</div>
+      <div class="stat-value" id="stat-approved">0 / 28</div>
       <div class="stat-label">Materias aprobadas</div>
     </div>
     <div class="stat-box">
-      <div class="stat-value" id="stat-remaining">29</div>
+      <div class="stat-value" id="stat-remaining">28</div>
       <div class="stat-label">Materias restantes</div>
     </div>
     <div class="stat-box blue">
@@ -414,10 +414,10 @@
     { id: "1273", col: 2, name: "Derecho Privado y Económico", vh: 4, reqText: "(1er tramo)", reqTramo1: true, reqIds: [] },
 
     // COLUMNA 3: CICLO PROFESIONAL (BLOQUE 1)
-    { id: "1362", col: 3, name: "Costos y Decisiones de Gestión", vh: 6, reqText: "(351, 1276)", reqIds: ["351", "1276"] },
+    { id: "1362", col: 3, name: "Costos y Decisiones de Gestión", vh: 6, reqText: "(3 aprobadas del 2do tramo)", reqTramo2Count: 3, reqIds: [] },
     { id: "1352", col: 3, name: "Contabilidad Financiera", vh: 6, reqText: "(351)", reqIds: ["351"] },
     { id: "1279", col: 3, name: "Finanzas Corporativas", vh: 6, reqText: "(1276)", reqIds: ["1276"] },
-    { id: "1202", col: 3, name: "Analítica de Datos e Inteligencia de Negocios", vh: 4, reqText: "(1248, 1200)", reqIds: ["1248", "1200"] },
+    { id: "1202", col: 3, name: "Analítica de Datos e Inteligencia de Negocios", vh: 4, reqText: "(3 aprobadas del 2do tramo)", reqTramo2Count: 3, reqIds: [] },
     { id: "354",  col: 3, name: "Derecho del Trabajo y la Seguridad Social", vh: 4, reqText: "(1273)", reqIds: ["1273"] },
 
     // COLUMNA 4: CICLO PROFESIONAL (BLOQUE 2)
@@ -436,7 +436,6 @@
     { id: "OPT2", col: 5, name: "Optativa 2", vh: 4, reqText: "Ciclo Profesional", reqTramo1: true, reqIds: [] }
   ];
 
-  // Nota: Se contabilizan 28 asignaturas en total según la lámina (6 + 6 + 5 + 5 + 6 = 28)
   const COLUMNS = [
     { id: 1, title: "Primer Tramo", sub: "6 materias" },
     { id: 2, title: "Segundo Tramo", sub: "6 materias" },
@@ -457,6 +456,10 @@
     return tramo1.every(s => approvedSet.has(s.id));
   }
 
+  function getTramo2ApprovedCount() {
+    return SUBJECTS.filter(s => s.col === 2 && approvedSet.has(s.id)).length;
+  }
+
   function isAvailable(subject) {
     if (approvedSet.has(subject.id)) return true;
 
@@ -472,6 +475,10 @@
     }
 
     if (subject.reqTramo1 && !isTramo1Complete()) {
+      return false;
+    }
+
+    if (subject.reqTramo2Count && getTramo2ApprovedCount() < subject.reqTramo2Count) {
       return false;
     }
 
